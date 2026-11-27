@@ -765,17 +765,19 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 
     <div class="grid" id="grid">
 
-      <!-- PROYECTO 1 -->
+      <!-- PROYECTO 1: GAIA (ACTUALIZADO) -->
       <article class="card reveal" data-cat="grafico" 
-               data-titulo="Identidad Visual" 
+               data-titulo="Identidad Visual - Gaia" 
                data-categoria="Diseño Gráfico" 
-               data-descripcion="Creación de una identidad visual completa para una marca moderna. Se desarrolló el logotipo, la paleta de colores, tipografía y aplicaciones de marca, buscando transmitir confianza y vanguardia."
-               data-img="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?q=80&w=1000&auto=format&fit=crop">
-        <div class="card-visual" style="--g1:#6d4aff;--g2:#ff4d8d">
-          <div class="art art-rings"></div>
+               data-descripcion="Creación de una identidad visual completa para Gaia, una marca enfocada en lo natural. Se desarrolló el logotipo, la paleta de colores, tipografía y aplicaciones de marca, buscando transmitir confianza, frescura y conexión con la naturaleza."
+               data-img="./WhatsApp%20Image%202026-11-22%20at%207.59.08%20AM.jpeg"
+               data-pdf="./Manual%20Gaia.pdf">
+        <div class="card-visual" style="background: #d9cbb6;">
+          <!-- Tu imagen real del logo -->
+          <img src="./WhatsApp%20Image%202026-11-22%20at%207.59.08%20AM.jpeg" alt="Logo Gaia" style="width: 100%; height: 100%; object-fit: contain; padding: 20px;">
         </div>
         <div class="card-info">
-          <h3>Identidad Visual</h3>
+          <h3>Identidad Visual - Gaia</h3>
           <p>Diseño Gráfico <i></i> 2026</p>
         </div>
       </article>
@@ -844,7 +846,7 @@ footer{border-top:1px solid var(--border);padding:44px 0}
   </div>
 </section>
 
-<!-- ============ SOBRE MÍ (NUEVO DISEÑO) ============ -->
+<!-- ============ SOBRE MÍ ============ -->
 <section class="section" id="sobre-mi">
   <div class="container about-container">
     
@@ -877,7 +879,6 @@ footer{border-top:1px solid var(--border);padding:44px 0}
       <div class="main-window-content">
         <!-- Lado Izquierdo: Tu foto/avatar -->
         <div class="about-image-wrapper">
-          <!-- AQUÍ PUEDES PONER TU FOTO O ILUSTRACIÓN. Cambia el src -->
           <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop" alt="Avatar de Génesis">
         </div>
         
@@ -994,10 +995,10 @@ footer{border-top:1px solid var(--border);padding:44px 0}
   </div>
 </footer>
 
-<!-- ============ MODAL DE PROYECTOS (OCULTO POR DEFECTO) ============ -->
+<!-- ============ MODAL DE PROYECTOS ============ -->
 <div class="modal-overlay" id="projectModal">
   <div class="modal-box">
-    <!-- Cabecera del modal con botones estilo ventana -->
+    <!-- Cabecera del modal -->
     <div class="modal-header">
       <div class="modal-header-left">
         <div class="window-dots">
@@ -1017,6 +1018,11 @@ footer{border-top:1px solid var(--border);padding:44px 0}
         <span class="modal-category" id="modalCategory">Categoría</span>
         <h2 id="modalTitle">Título del Proyecto</h2>
         <p id="modalDescription">Descripción del proyecto aquí...</p>
+        
+        <!-- BOTÓN PARA EL PDF -->
+        <a href="#" id="modalPdfLink" class="btn btn-primary" style="display: none; margin-top: 25px;" target="_blank">
+          📄 Ver Manual de Marca (PDF)
+        </a>
       </div>
     </div>
   </div>
@@ -1075,15 +1081,17 @@ const modalTitle = document.getElementById('modalTitle');
 const modalCategory = document.getElementById('modalCategory');
 const modalDescription = document.getElementById('modalDescription');
 const modalHeaderTitle = document.getElementById('modalHeaderTitle');
+const modalPdfLink = document.getElementById('modalPdfLink'); // Referencia al botón PDF
 
 // Abrir Modal
 cards.forEach(card => {
   card.addEventListener('click', () => {
-    // Obtener los datos del HTML (los atributos data-*)
+    // Obtener los datos del HTML
     const title = card.dataset.titulo;
     const category = card.dataset.categoria;
     const description = card.dataset.descripcion;
     const imgSrc = card.dataset.img;
+    const pdfSrc = card.dataset.pdf; // Obtener el PDF si existe
 
     // Llenar el modal con la información
     modalTitle.textContent = title;
@@ -1092,19 +1100,27 @@ cards.forEach(card => {
     modalDescription.textContent = description;
     modalImg.src = imgSrc;
 
+    // Lógica para mostrar u ocultar el botón del PDF
+    if (pdfSrc) {
+      modalPdfLink.href = pdfSrc;
+      modalPdfLink.style.display = 'inline-flex';
+    } else {
+      modalPdfLink.style.display = 'none';
+    }
+
     // Mostrar el modal
     modal.classList.add('active');
-    document.body.style.overflow = 'hidden'; // Bloquear el scroll de fondo
+    document.body.style.overflow = 'hidden';
   });
 });
 
 // Cerrar Modal al hacer clic en la "X"
 modalClose.addEventListener('click', () => {
   modal.classList.remove('active');
-  document.body.style.overflow = ''; // Restaurar scroll
+  document.body.style.overflow = ''; 
 });
 
-// Cerrar Modal al hacer clic fuera del contenido (en el fondo oscuro)
+// Cerrar Modal al hacer clic fuera del contenido
 modal.addEventListener('click', (e) => {
   if (e.target === modal) {
     modal.classList.remove('active');
