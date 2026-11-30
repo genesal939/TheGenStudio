@@ -212,7 +212,6 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.08;letter-spacing:-.02em}
 }
 @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,40px)}}
 
-/* Grid para dividir el Hero en dos columnas */
 .hero-grid {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -245,7 +244,6 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.08;letter-spacing:-.02em}
 .hero-meta div strong{display:block;font-family:var(--font-head);font-size:1.9rem;font-weight:700;color:var(--accent)}
 .hero-meta div span{font-size:.85rem;color:var(--muted)}
 
-/* Contenedor de la imagen de la derecha */
 .hero-image {
   width: 100%;
   aspect-ratio: 4/5;
@@ -320,6 +318,7 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.08;letter-spacing:-.02em}
   content:"";position:absolute;inset:0;
   background:radial-gradient(circle at 70% 20%,rgba(255,255,255,.22),transparent 55%);
   mix-blend-mode:overlay;
+  pointer-events: none;
 }
 .card-visual .art{position:absolute;inset:0;transition:transform .7s var(--ease)}
 .card:hover .card-visual .art{transform:scale(1.07)}
@@ -336,6 +335,23 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.08;letter-spacing:-.02em}
 .art-type{
   font-family:var(--font-head);font-size:clamp(4rem,11vw,7rem);font-weight:700;
   color:rgba(0,0,0,.32);line-height:1;letter-spacing:-.05em;
+}
+
+/* Estilo especial para la tarjeta de Gaia */
+.gaia-visual {
+  background: linear-gradient(135deg, #101822 0%, #1a241c 100%);
+  padding: 35px;
+}
+.gaia-visual img {
+  position: relative;
+  z-index: 2;
+  border-radius: 8px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.6), 0 0 40px -10px rgba(217, 203, 182, 0.2);
+  border: 2px solid rgba(255,255,255,0.05);
+  transition: transform .7s var(--ease);
+}
+.card:hover .gaia-visual img {
+  transform: scale(1.05) translateY(-5px);
 }
 
 .card-info{padding:22px 22px 26px}
@@ -587,17 +603,58 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 .modal-img-container {
   width: 100%; aspect-ratio: 16/9; overflow: hidden;
   background: #1d4ed8; border-bottom: 2px solid #000;
+  position: relative;
 }
-.modal-img-container img { width: 100%; height: 100%; object-fit: cover; }
+.modal-img-container img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s ease; }
 
 .modal-text-content { padding: 40px; color: #d1d1d1; }
-.modal-text-content h2 { color: #fff; font-size: 2.2rem; margin-bottom: 10px; }
+
+/* NUEVA ESTRUCTURA PARA PESTAÑAS Y CATEGORÍA */
+.modal-top-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.modal-text-content h2 { color: #fff; font-size: 2.2rem; margin-bottom: 15px; }
 .modal-category {
   display: inline-block; font-size: 0.85rem; color: var(--accent);
   border: 1px solid var(--accent); padding: 4px 12px;
-  border-radius: 100px; margin-bottom: 20px;
+  border-radius: 100px; 
 }
 .modal-text-content p { color: #a6a5b8; font-size: 1rem; line-height: 1.7; }
+
+/* ESTILOS DE LAS PESTAÑAS (SEGMENTED CONTROL) */
+.modal-tabs {
+  display: inline-flex;
+  background: #0d1224;
+  border-radius: 100px;
+  padding: 5px;
+  border: 1px solid var(--border);
+  gap: 5px;
+}
+.modal-tab {
+  padding: 8px 24px;
+  border-radius: 100px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s var(--ease);
+}
+.modal-tab:hover { color: var(--text); }
+.modal-tab.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 4px 12px rgba(215,191,255,0.2);
+  font-weight: 600;
+}
 
 /* ===== RESPONSIVE ===== */
 @media (max-width:1100px){
@@ -678,6 +735,9 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 
   .modal-text-content { padding: 25px; }
   .modal-text-content h2 { font-size: 1.8rem; }
+  
+  .modal-tabs { display: flex; flex-wrap: wrap; border-radius: 12px; width: 100%; }
+  .modal-tab { flex: 1; text-align: center; padding: 8px 10px; }
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -735,7 +795,6 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 
     <!-- Columna Derecha: Espacio para tu imagen -->
     <div class="hero-image reveal">
-      <!-- AQUÍ VA TU IMAGEN: Cambia el "src" por el enlace o ruta de tu foto -->
       <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop" alt="Retrato de Tu Nombre">
     </div>
 
@@ -765,16 +824,21 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 
     <div class="grid" id="grid">
 
-      <!-- PROYECTO 1: GAIA (ACTUALIZADO) -->
+      <!-- PROYECTO 1: GAIA (CON PESTAÑAS) -->
+      <!-- 🚨 ATENCIÓN: Asegúrate de que el nombre en data-img y en data-views sea EXACTAMENTE el mismo que tienes en GitHub -->
       <article class="card reveal" data-cat="grafico" 
                data-titulo="Identidad Visual - Gaia" 
                data-categoria="Diseño Gráfico" 
                data-descripcion="Creación de una identidad visual completa para Gaia, una marca enfocada en lo natural. Se desarrolló el logotipo, la paleta de colores, tipografía y aplicaciones de marca, buscando transmitir confianza, frescura y conexión con la naturaleza."
                data-img="./WhatsApp%20Image%202026-11-22%20at%207.59.08%20AM.jpeg"
-               data-pdf="./Manual%20Gaia.pdf">
-        <div class="card-visual" style="background: #d9cbb6;">
-          <!-- Tu imagen real del logo -->
-          <img src="./WhatsApp%20Image%202026-11-22%20at%207.59.08%20AM.jpeg" alt="Logo Gaia" style="width: 100%; height: 100%; object-fit: contain; padding: 20px;">
+               data-pdf="./Manual%20Gaia.pdf"
+               data-img-fit="contain"
+               data-views='[
+                 {"name": "Logo", "img": "./WhatsApp%20Image%202026-11-22%20at%207.59.08%20AM.jpeg"},
+                 {"name": "Mockup", "img": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop"}
+               ]'>
+        <div class="card-visual gaia-visual">
+          <img src="./WhatsApp%20Image%202026-11-22%20at%207.59.08%20AM.jpeg" alt="Logo Gaia" style="width: 100%; height: 100%; object-fit: contain;">
         </div>
         <div class="card-info">
           <h3>Identidad Visual - Gaia</h3>
@@ -877,12 +941,10 @@ footer{border-top:1px solid var(--border);padding:44px 0}
       </div>
       
       <div class="main-window-content">
-        <!-- Lado Izquierdo: Tu foto/avatar -->
         <div class="about-image-wrapper">
           <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop" alt="Avatar de Génesis">
         </div>
         
-        <!-- Lado Derecho: Tu texto -->
         <div class="about-text-content">
           <h2>Hola, <strong>soy Génesis.</strong></h2>
           <p>
@@ -998,7 +1060,6 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 <!-- ============ MODAL DE PROYECTOS ============ -->
 <div class="modal-overlay" id="projectModal">
   <div class="modal-box">
-    <!-- Cabecera del modal -->
     <div class="modal-header">
       <div class="modal-header-left">
         <div class="window-dots">
@@ -1009,13 +1070,18 @@ footer{border-top:1px solid var(--border);padding:44px 0}
       <button class="modal-close" id="modalClose" aria-label="Cerrar modal">✕</button>
     </div>
     
-    <!-- Contenido del modal -->
     <div class="modal-body">
       <div class="modal-img-container">
         <img src="" alt="Imagen del proyecto" id="modalImg">
       </div>
       <div class="modal-text-content">
-        <span class="modal-category" id="modalCategory">Categoría</span>
+        
+        <!-- AQUÍ SE ALINEAN LA CATEGORÍA Y LAS PESTAÑAS -->
+        <div class="modal-top-meta">
+          <span class="modal-category" id="modalCategory">Categoría</span>
+          <div class="modal-tabs" id="modalTabs" style="display: none;"></div>
+        </div>
+
         <h2 id="modalTitle">Título del Proyecto</h2>
         <p id="modalDescription">Descripción del proyecto aquí...</p>
         
@@ -1081,26 +1147,63 @@ const modalTitle = document.getElementById('modalTitle');
 const modalCategory = document.getElementById('modalCategory');
 const modalDescription = document.getElementById('modalDescription');
 const modalHeaderTitle = document.getElementById('modalHeaderTitle');
-const modalPdfLink = document.getElementById('modalPdfLink'); // Referencia al botón PDF
+const modalPdfLink = document.getElementById('modalPdfLink');
+const modalTabs = document.getElementById('modalTabs');
 
 // Abrir Modal
 cards.forEach(card => {
   card.addEventListener('click', () => {
-    // Obtener los datos del HTML
     const title = card.dataset.titulo;
     const category = card.dataset.categoria;
     const description = card.dataset.descripcion;
     const imgSrc = card.dataset.img;
-    const pdfSrc = card.dataset.pdf; // Obtener el PDF si existe
+    const pdfSrc = card.dataset.pdf;
+    const imgFit = card.dataset.imgFit || 'cover';
+    const viewsData = card.dataset.views;
 
-    // Llenar el modal con la información
     modalTitle.textContent = title;
     modalHeaderTitle.textContent = title;
     modalCategory.textContent = category;
     modalDescription.textContent = description;
-    modalImg.src = imgSrc;
+    
+    // Controlar cómo se ve la imagen en el modal
+    modalImg.style.objectFit = imgFit;
+    if (imgFit === 'contain') {
+      modalImg.parentElement.style.background = '#d9cbb6'; 
+    } else {
+      modalImg.parentElement.style.background = '#1d4ed8'; 
+    }
 
-    // Lógica para mostrar u ocultar el botón del PDF
+    // Generar Pestañas dinámicamente
+    modalTabs.innerHTML = ''; 
+    if (viewsData) {
+      const views = JSON.parse(viewsData);
+      modalTabs.style.display = 'inline-flex'; 
+      
+      views.forEach((view, index) => {
+        const btn = document.createElement('button');
+        btn.className = `modal-tab ${index === 0 ? 'active' : ''}`;
+        btn.textContent = view.name;
+        
+        btn.onclick = () => {
+          document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+          btn.classList.add('active');
+          
+          modalImg.style.opacity = '0';
+          setTimeout(() => {
+            modalImg.src = view.img;
+            modalImg.style.opacity = '1';
+          }, 150);
+        };
+        modalTabs.appendChild(btn);
+      });
+      
+      modalImg.src = views[0].img;
+    } else {
+      modalTabs.style.display = 'none';
+      modalImg.src = imgSrc;
+    }
+
     if (pdfSrc) {
       modalPdfLink.href = pdfSrc;
       modalPdfLink.style.display = 'inline-flex';
@@ -1108,19 +1211,17 @@ cards.forEach(card => {
       modalPdfLink.style.display = 'none';
     }
 
-    // Mostrar el modal
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
   });
 });
 
-// Cerrar Modal al hacer clic en la "X"
+// Cerrar Modal
 modalClose.addEventListener('click', () => {
   modal.classList.remove('active');
   document.body.style.overflow = ''; 
 });
 
-// Cerrar Modal al hacer clic fuera del contenido
 modal.addEventListener('click', (e) => {
   if (e.target === modal) {
     modal.classList.remove('active');
@@ -1128,7 +1229,6 @@ modal.addEventListener('click', (e) => {
   }
 });
 
-// Cerrar Modal con la tecla Escape
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && modal.classList.contains('active')) {
     modal.classList.remove('active');
