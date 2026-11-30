@@ -337,12 +337,12 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.08;letter-spacing:-.02em}
   color:rgba(0,0,0,.32);line-height:1;letter-spacing:-.05em;
 }
 
-/* Estilo especial para la tarjeta de Gaia */
-.gaia-visual {
+/* Estilos para tarjetas con Logo Real */
+.logo-visual {
   background: linear-gradient(135deg, #101822 0%, #1a241c 100%);
   padding: 35px;
 }
-.gaia-visual img {
+.logo-visual img {
   position: relative;
   z-index: 2;
   border-radius: 8px;
@@ -350,7 +350,7 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.08;letter-spacing:-.02em}
   border: 2px solid rgba(255,255,255,0.05);
   transition: transform .7s var(--ease);
 }
-.card:hover .gaia-visual img {
+.card:hover .logo-visual img {
   transform: scale(1.05) translateY(-5px);
 }
 
@@ -591,7 +591,36 @@ footer{border-top:1px solid var(--border);padding:44px 0}
   align-items: center; justify-content: space-between;
   border-bottom: 2px solid #000; position: sticky; top: 0; z-index: 10;
 }
-.modal-header-left { display: flex; align-items: center; gap: 20px; }
+.modal-header-left { display: flex; align-items: center; gap: 25px; }
+
+/* PESTAÑAS EN EL HEADER (Justo como en tu captura) */
+.modal-header-tabs {
+  display: flex;
+  background: rgba(0,0,0,0.4);
+  border-radius: 100px;
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid var(--border);
+}
+.modal-header-tab {
+  padding: 6px 18px;
+  border-radius: 100px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s var(--ease);
+}
+.modal-header-tab:hover { color: var(--text); }
+.modal-header-tab.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
 .modal-close {
   background: none; border: none; color: #ff5f56;
   font-size: 1.5rem; cursor: pointer; line-height: 1;
@@ -601,22 +630,23 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 
 .modal-body { padding: 0 0 40px 0; }
 .modal-img-container {
-  width: 100%; aspect-ratio: 16/9; overflow: hidden;
+  width: 100%; 
+  aspect-ratio: 16/9; /* Proporción más panorámica para que no se vea tan alta */
+  overflow: hidden;
   background: #1d4ed8; border-bottom: 2px solid #000;
   position: relative;
+  display: flex; align-items: center; justify-content: center;
 }
-.modal-img-container img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s ease; }
+.modal-img-container img { 
+  width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s ease; 
+}
 
 .modal-text-content { padding: 40px; color: #d1d1d1; }
 
-/* NUEVA ESTRUCTURA PARA PESTAÑAS Y CATEGORÍA */
 .modal-top-meta {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-bottom: 25px;
+  margin-bottom: 20px;
 }
 
 .modal-text-content h2 { color: #fff; font-size: 2.2rem; margin-bottom: 15px; }
@@ -627,34 +657,6 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 }
 .modal-text-content p { color: #a6a5b8; font-size: 1rem; line-height: 1.7; }
 
-/* ESTILOS DE LAS PESTAÑAS (SEGMENTED CONTROL) */
-.modal-tabs {
-  display: inline-flex;
-  background: #0d1224;
-  border-radius: 100px;
-  padding: 5px;
-  border: 1px solid var(--border);
-  gap: 5px;
-}
-.modal-tab {
-  padding: 8px 24px;
-  border-radius: 100px;
-  border: none;
-  background: transparent;
-  color: var(--muted);
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: all 0.3s var(--ease);
-}
-.modal-tab:hover { color: var(--text); }
-.modal-tab.active {
-  background: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: 0 4px 12px rgba(215,191,255,0.2);
-  font-weight: 600;
-}
 
 /* ===== RESPONSIVE ===== */
 @media (max-width:1100px){
@@ -736,8 +738,9 @@ footer{border-top:1px solid var(--border);padding:44px 0}
   .modal-text-content { padding: 25px; }
   .modal-text-content h2 { font-size: 1.8rem; }
   
-  .modal-tabs { display: flex; flex-wrap: wrap; border-radius: 12px; width: 100%; }
-  .modal-tab { flex: 1; text-align: center; padding: 8px 10px; }
+  .modal-header { flex-direction: column; gap: 15px; padding: 15px; }
+  .modal-header-left { flex-direction: column; gap: 15px; }
+  .modal-header-tabs { flex-wrap: wrap; justify-content: center; }
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -781,7 +784,6 @@ footer{border-top:1px solid var(--border);padding:44px 0}
   <div class="hero-orb two"></div>
   <div class="container hero-grid">
     
-    <!-- Columna Izquierda: Textos -->
     <div class="hero-content">
       <h1 class="reveal">The <br>Gen <em>Studio</em>.</h1>
       <p class="lead reveal">
@@ -793,7 +795,6 @@ footer{border-top:1px solid var(--border);padding:44px 0}
       </div>
     </div>
 
-    <!-- Columna Derecha: Espacio para tu imagen -->
     <div class="hero-image reveal">
       <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop" alt="Retrato de Tu Nombre">
     </div>
@@ -824,34 +825,34 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 
     <div class="grid" id="grid">
 
-      <!-- PROYECTO 1: GAIA (CON PESTAÑAS) -->
-      <!-- 🚨 ATENCIÓN: Asegúrate de que el nombre en data-img y en data-views sea EXACTAMENTE el mismo que tienes en GitHub -->
-      <article class="card reveal" data-cat="grafico" 
-               data-titulo="Identidad Visual - Gaia" 
-               data-categoria="Diseño Gráfico" 
-               data-descripcion="Creación de una identidad visual completa para Gaia, una marca enfocada en lo natural. Se desarrolló el logotipo, la paleta de colores, tipografía y aplicaciones de marca, buscando transmitir confianza, frescura y conexión con la naturaleza."
-               data-img="./WhatsApp%20Image%202026-11-22%20at%207.59.08%20AM.jpeg"
-               data-pdf="./Manual%20Gaia.pdf"
-               data-img-fit="contain"
-               data-views='[
-                 {"name": "Logo", "img": "./WhatsApp%20Image%202026-11-22%20at%207.59.08%20AM.jpeg"},
-                 {"name": "Mockup", "img": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop"}
-               ]'>
-        <div class="card-visual gaia-visual">
-          <img src="./WhatsApp%20Image%202026-11-22%20at%207.59.08%20AM.jpeg" alt="Logo Gaia" style="width: 100%; height: 100%; object-fit: contain;">
+      <!-- PROYECTO 1: GAIA -->
+      <article class="card reveal" data-cat="grafico" data-project-id="gaia">
+        <div class="card-visual logo-visual">
+          <img src="https://raw.githubusercontent.com/genesa939/TheGenStudio/main/WhatsApp%20Image%202026-11-22%20at%207.59.08%20AM.jpeg" 
+               onerror="this.style.display='none'; this.parentElement.style.background='#d9cbb6'; this.parentElement.innerHTML='<span style=\'color:#0b1124; font-weight:bold;\'>Logo Gaia</span>';"
+               alt="Logo Gaia" style="width: 100%; height: 100%; object-fit: contain;">
         </div>
         <div class="card-info">
-          <h3>Identidad Visual - Gaia</h3>
+          <h3>Gaia</h3>
           <p>Diseño Gráfico <i></i> 2026</p>
         </div>
       </article>
 
-      <!-- PROYECTO 2 -->
-      <article class="card reveal" data-cat="ilustracion"
-               data-titulo="Ilustrada" 
-               data-categoria="Ilustración" 
-               data-descripcion="Serie de ilustraciones digitales creadas para un proyecto editorial. El enfoque fue desarrollar personajes carismáticos con una paleta de colores vibrante y formas orgánicas."
-               data-img="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop">
+      <!-- PROYECTO 2: MUEBLERÍA SALMERÓN -->
+      <article class="card reveal" data-cat="grafico" data-project-id="muebleria">
+        <div class="card-visual logo-visual" style="background: #f4f4f4;">
+          <img src="https://raw.githubusercontent.com/genesa939/TheGenStudio/main/Muebleria-Salmer%C3%B3n/Im%C3%A1genes/logo.png" 
+               onerror="this.style.display='none'; this.parentElement.style.background='#f4f4f4'; this.parentElement.innerHTML='<span style=\'color:#0b1124; font-weight:bold;\'>Logo Mueblería</span>';"
+               alt="Logo Mueblería Salmerón" style="width: 100%; height: 100%; object-fit: contain;">
+        </div>
+        <div class="card-info">
+          <h3>Mueblería Salmerón</h3>
+          <p>Diseño Gráfico <i></i> 2026</p>
+        </div>
+      </article>
+
+      <!-- PROYECTO 3 -->
+      <article class="card reveal" data-cat="ilustracion" data-project-id="ilustrada">
         <div class="card-visual" style="--g1:#d8ff3e;--g2:#2ec4a0">
           <div class="art art-type">Aa</div>
         </div>
@@ -861,27 +862,8 @@ footer{border-top:1px solid var(--border);padding:44px 0}
         </div>
       </article>
 
-      <!-- PROYECTO 3 -->
-      <article class="card reveal" data-cat="grafico"
-               data-titulo="Branding" 
-               data-categoria="Diseño Gráfico" 
-               data-descripcion="Desarrollo de estrategia de marca y diseño de empaques para una línea de productos. Se utilizaron patrones geométricos y colores cálidos para destacar en el punto de venta."
-               data-img="https://images.unsplash.com/photo-1558655146-9f40138edfeb?q=80&w=1000&auto=format&fit=crop">
-        <div class="card-visual" style="--g1:#ff6a00;--g2:#ffb03a">
-          <div class="art art-stripes"></div>
-        </div>
-        <div class="card-info">
-          <h3>Branding</h3>
-          <p>Diseño Gráfico <i></i> 2026</p>
-        </div>
-      </article>
-
-      <!-- PROYECTO 5 -->
-      <article class="card reveal" data-cat="ilustracion"
-               data-titulo="Editorial" 
-               data-categoria="Ilustración" 
-               data-descripcion="Diseño e ilustración de portada y páginas interiores para una revista independiente. El reto fue mantener la legibilidad mientras se integraban elementos gráficos experimentales."
-               data-img="https://images.unsplash.com/photo-1544377193-33dcf4d68fb5?q=80&w=1000&auto=format&fit=crop">
+      <!-- PROYECTO 4 -->
+      <article class="card reveal" data-cat="ilustracion" data-project-id="editorial">
         <div class="card-visual" style="--g1:#b03aff;--g2:#ff5ec4">
           <div class="art art-blob"></div>
         </div>
@@ -891,12 +873,8 @@ footer{border-top:1px solid var(--border);padding:44px 0}
         </div>
       </article>
 
-      <!-- PROYECTO 6 -->
-      <article class="card reveal" data-cat="web"
-               data-titulo="Ruta — App Web" 
-               data-categoria="Diseño Web" 
-               data-descripcion="Diseño UI/UX y maquetación front-end para una aplicación web de gestión de viajes. Se priorizó una interfaz limpia, accesible y con una navegación intuitiva para el usuario."
-               data-img="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop">
+      <!-- PROYECTO 5 -->
+      <article class="card reveal" data-cat="web" data-project-id="ruta">
         <div class="card-visual" style="--g1:#0f3f3f;--g2:#25d0a5">
           <div class="art art-dots"></div>
         </div>
@@ -914,7 +892,6 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 <section class="section" id="sobre-mi">
   <div class="container about-container">
     
-    <!-- Ventana Flotante Izquierda: Mis gustos -->
     <div class="floating-window window-left reveal">
       <div class="window-header">
         <div class="window-dots">
@@ -931,7 +908,6 @@ footer{border-top:1px solid var(--border);padding:44px 0}
       </ul>
     </div>
 
-    <!-- Ventana Principal: Sobre mí -->
     <div class="main-window reveal">
       <div class="window-header">
         <div class="window-dots">
@@ -960,7 +936,6 @@ footer{border-top:1px solid var(--border);padding:44px 0}
       </div>
     </div>
 
-    <!-- Ventana Flotante Derecha: Skills -->
     <div class="floating-window window-right reveal">
       <div class="window-header">
         <div class="window-dots">
@@ -1065,7 +1040,8 @@ footer{border-top:1px solid var(--border);padding:44px 0}
         <div class="window-dots">
           <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
         </div>
-        <span class="window-title" id="modalHeaderTitle">Proyecto</span>
+        <!-- PESTAÑAS AQUÍ -->
+        <div class="modal-header-tabs" id="modalHeaderTabs"></div>
       </div>
       <button class="modal-close" id="modalClose" aria-label="Cerrar modal">✕</button>
     </div>
@@ -1076,16 +1052,13 @@ footer{border-top:1px solid var(--border);padding:44px 0}
       </div>
       <div class="modal-text-content">
         
-        <!-- AQUÍ SE ALINEAN LA CATEGORÍA Y LAS PESTAÑAS -->
         <div class="modal-top-meta">
           <span class="modal-category" id="modalCategory">Categoría</span>
-          <div class="modal-tabs" id="modalTabs" style="display: none;"></div>
         </div>
 
         <h2 id="modalTitle">Título del Proyecto</h2>
         <p id="modalDescription">Descripción del proyecto aquí...</p>
         
-        <!-- BOTÓN PARA EL PDF -->
         <a href="#" id="modalPdfLink" class="btn btn-primary" style="display: none; margin-top: 25px;" target="_blank">
           📄 Ver Manual de Marca (PDF)
         </a>
@@ -1139,102 +1112,130 @@ filters.forEach(btn => {
   });
 });
 
-/* ===== LÓGICA DEL MODAL DE PROYECTOS ===== */
+/* ===== LÓGICA DEL MODAL Y PESTAÑAS ===== */
+
+const projectsData = {
+  gaia: {
+    title: 'Identidad Visual - Gaia',
+    category: 'Diseño Gráfico',
+    description: 'Creación de una identidad visual completa para Gaia, una marca enfocada en lo natural. Se desarrolló el logotipo, la paleta de colores, tipografía y aplicaciones de marca, buscando transmitir confianza, frescura y conexión con la naturaleza.',
+    img: 'https://raw.githubusercontent.com/genesa939/TheGenStudio/main/WhatsApp%20Image%202026-11-22%20at%207.59.08%20AM.jpeg',
+    pdf: './Manual%20Gaia.pdf',
+    fit: 'contain',
+    bg: '#d9cbb6'
+  },
+  muebleria: {
+    title: 'Identidad Visual - Mueblería Salmerón',
+    category: 'Diseño Gráfico',
+    description: 'Diseño de identidad visual para Mueblería Salmerón. Un proyecto enfocado en resaltar la tradición y calidad de los muebles artesanales, combinando tipografías clásicas con un estilo moderno y minimalista.',
+    img: 'https://raw.githubusercontent.com/genesa939/TheGenStudio/main/Muebleria-Salmer%C3%B3n/Im%C3%A1genes/logo.png',
+    pdf: null,
+    fit: 'contain',
+    bg: '#f4f4f4'
+  },
+  ilustrada: {
+    title: 'Ilustrada',
+    category: 'Ilustración',
+    description: 'Serie de ilustraciones digitales creadas para un proyecto editorial. El enfoque fue desarrollar personajes carismáticos con una paleta de colores vibrante y formas orgánicas.',
+    img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop',
+    pdf: null,
+    fit: 'cover',
+    bg: '#1d4ed8'
+  },
+  editorial: {
+    title: 'Editorial',
+    category: 'Ilustración',
+    description: 'Diseño e ilustración de portada y páginas interiores para una revista independiente. El reto fue mantener la legibilidad mientras se integraban elementos gráficos experimentales.',
+    img: 'https://images.unsplash.com/photo-1544377193-33dcf4d68fb5?q=80&w=1000&auto=format&fit=crop',
+    pdf: null,
+    fit: 'cover',
+    bg: '#1d4ed8'
+  },
+  ruta: {
+    title: 'Ruta — App Web',
+    category: 'Diseño Web',
+    description: 'Diseño UI/UX y maquetación front-end para una aplicación web de gestión de viajes. Se priorizó una interfaz limpia, accesible y con una navegación intuitiva para el usuario.',
+    img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop',
+    pdf: null,
+    fit: 'cover',
+    bg: '#1d4ed8'
+  }
+};
+
 const modal = document.getElementById('projectModal');
 const modalClose = document.getElementById('modalClose');
 const modalImg = document.getElementById('modalImg');
 const modalTitle = document.getElementById('modalTitle');
 const modalCategory = document.getElementById('modalCategory');
 const modalDescription = document.getElementById('modalDescription');
-const modalHeaderTitle = document.getElementById('modalHeaderTitle');
 const modalPdfLink = document.getElementById('modalPdfLink');
-const modalTabs = document.getElementById('modalTabs');
+const modalHeaderTabs = document.getElementById('modalHeaderTabs');
 
-// Abrir Modal
+// Función principal para abrir/cambiar proyecto
+function openProject(projectId) {
+  const data = projectsData[projectId];
+  if(!data) return;
+
+  // Restaurar imagen
+  modalImg.style.display = 'block';
+
+  // Pestañas en el Header
+  modalHeaderTabs.innerHTML = '';
+  const headerProjects = ['gaia', 'muebleria']; 
+  
+  headerProjects.forEach(id => {
+    const p = projectsData[id];
+    const btn = document.createElement('button');
+    btn.className = `modal-header-tab ${id === projectId ? 'active' : ''}`;
+    btn.textContent = p.title.split(' - ')[1] || p.title; 
+    btn.onclick = () => openProject(id);
+    modalHeaderTabs.appendChild(btn);
+  });
+
+  // Llenar datos
+  modalTitle.textContent = data.title;
+  modalCategory.textContent = data.category;
+  modalDescription.textContent = data.description;
+  
+  modalImg.style.objectFit = data.fit;
+  modalImg.parentElement.style.background = data.bg;
+  
+  // Transición suave
+  modalImg.style.opacity = '0';
+  setTimeout(() => {
+    modalImg.src = data.img;
+    modalImg.style.opacity = '1';
+  }, 150);
+
+  // Botón PDF
+  if (data.pdf) {
+    modalPdfLink.href = data.pdf;
+    modalPdfLink.style.display = 'inline-flex';
+  } else {
+    modalPdfLink.style.display = 'none';
+  }
+}
+
+// Escuchar clics en las tarjetas
 cards.forEach(card => {
   card.addEventListener('click', () => {
-    const title = card.dataset.titulo;
-    const category = card.dataset.categoria;
-    const description = card.dataset.descripcion;
-    const imgSrc = card.dataset.img;
-    const pdfSrc = card.dataset.pdf;
-    const imgFit = card.dataset.imgFit || 'cover';
-    const viewsData = card.dataset.views;
-
-    modalTitle.textContent = title;
-    modalHeaderTitle.textContent = title;
-    modalCategory.textContent = category;
-    modalDescription.textContent = description;
-    
-    // Controlar cómo se ve la imagen en el modal
-    modalImg.style.objectFit = imgFit;
-    if (imgFit === 'contain') {
-      modalImg.parentElement.style.background = '#d9cbb6'; 
-    } else {
-      modalImg.parentElement.style.background = '#1d4ed8'; 
+    const projectId = card.dataset.projectId;
+    if (projectId) {
+      openProject(projectId);
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
     }
-
-    // Generar Pestañas dinámicamente
-    modalTabs.innerHTML = ''; 
-    if (viewsData) {
-      const views = JSON.parse(viewsData);
-      modalTabs.style.display = 'inline-flex'; 
-      
-      views.forEach((view, index) => {
-        const btn = document.createElement('button');
-        btn.className = `modal-tab ${index === 0 ? 'active' : ''}`;
-        btn.textContent = view.name;
-        
-        btn.onclick = () => {
-          document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
-          btn.classList.add('active');
-          
-          modalImg.style.opacity = '0';
-          setTimeout(() => {
-            modalImg.src = view.img;
-            modalImg.style.opacity = '1';
-          }, 150);
-        };
-        modalTabs.appendChild(btn);
-      });
-      
-      modalImg.src = views[0].img;
-    } else {
-      modalTabs.style.display = 'none';
-      modalImg.src = imgSrc;
-    }
-
-    if (pdfSrc) {
-      modalPdfLink.href = pdfSrc;
-      modalPdfLink.style.display = 'inline-flex';
-    } else {
-      modalPdfLink.style.display = 'none';
-    }
-
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
   });
 });
 
 // Cerrar Modal
-modalClose.addEventListener('click', () => {
+function closeModal() {
   modal.classList.remove('active');
-  document.body.style.overflow = ''; 
-});
-
-modal.addEventListener('click', (e) => {
-  if (e.target === modal) {
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-});
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && modal.classList.contains('active')) {
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-});
+  document.body.style.overflow = '';
+}
+modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('active')) closeModal(); });
 
 /* ===== ANIMACIÓN DE APARICIÓN AL SCROLL ===== */
 const io = new IntersectionObserver((entries) => {
