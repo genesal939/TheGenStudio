@@ -337,20 +337,23 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.08;letter-spacing:-.02em}
   color:rgba(0,0,0,.32);line-height:1;letter-spacing:-.05em;
 }
 
-/* Estilos para tarjetas con Logo Real */
+/* Estilos para tarjetas con Logo SVG */
 .logo-visual {
   background: linear-gradient(135deg, #101822 0%, #1a241c 100%);
   padding: 35px;
 }
-.logo-visual img {
+.logo-visual svg {
   position: relative;
   z-index: 2;
   border-radius: 8px;
   box-shadow: 0 15px 30px rgba(0,0,0,0.6), 0 0 40px -10px rgba(217, 203, 182, 0.2);
   border: 2px solid rgba(255,255,255,0.05);
   transition: transform .7s var(--ease);
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-.card:hover .logo-visual img {
+.card:hover .logo-visual svg {
   transform: scale(1.05) translateY(-5px);
 }
 
@@ -640,6 +643,9 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 .modal-img-container img {
   width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s ease;
 }
+.modal-img-container svg {
+  width: 100%; height: 100%;
+}
 
 .modal-text-content { padding: 40px; color: #d1d1d1; }
 
@@ -825,10 +831,17 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 
     <div class="grid" id="grid">
 
-      <!-- PROYECTO 1: GAIA -->
+      <!-- PROYECTO 1: GAIA (SVG integrado) -->
       <article class="card reveal" data-cat="grafico" data-project-id="gaia">
         <div class="card-visual logo-visual">
-          <img data-img-key="gaia" alt="Logo Gaia" style="width: 100%; height: 100%; object-fit: contain;">
+          <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+            <rect width="800" height="600" fill="#d9cbb6"/>
+            <circle cx="400" cy="262" r="62" fill="none" stroke="#2c2a26" stroke-width="7"/>
+            <path d="M400 300 C400 262 372 240 348 232 C370 266 378 292 400 300 Z" fill="#2c2a26"/>
+            <path d="M400 300 C400 262 428 240 452 232 C430 266 422 292 400 300 Z" fill="#2c2a26"/>
+            <text x="400" y="432" font-family="Helvetica, Arial, sans-serif" font-size="72" font-weight="700" letter-spacing="16" text-anchor="middle" fill="#2c2a26">GAIA</text>
+            <text x="400" y="476" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="7" text-anchor="middle" fill="#6f6656">DISEÑO NATURAL</text>
+          </svg>
         </div>
         <div class="card-info">
           <h3>Gaia</h3>
@@ -836,10 +849,22 @@ footer{border-top:1px solid var(--border);padding:44px 0}
         </div>
       </article>
 
-      <!-- PROYECTO 2: MUEBLERÍA SALMERÓN -->
+      <!-- PROYECTO 2: MUEBLERÍA SALMERÓN (SVG integrado) -->
       <article class="card reveal" data-cat="grafico" data-project-id="muebleria">
         <div class="card-visual logo-visual" style="background: #f4f4f4;">
-          <img data-img-key="muebleria" alt="Logo Mueblería Salmerón" style="width: 100%; height: 100%; object-fit: contain;">
+          <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+            <rect width="800" height="600" fill="#f4f4f4"/>
+            <g fill="none" stroke="#4a3b33" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M330 250 L330 190 Q330 176 344 176 L456 176 Q470 176 470 190 L470 250"/>
+              <path d="M312 250 L488 250"/>
+              <path d="M330 276 L330 318"/>
+              <path d="M470 276 L470 318"/>
+            </g>
+            <text x="400" y="402" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#3c2f28">MUEBLERÍA</text>
+            <text x="400" y="458" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" letter-spacing="9" text-anchor="middle" fill="#3c2f28">SALMERÓN</text>
+            <line x1="250" y1="486" x2="550" y2="486" stroke="#3c2f28" stroke-width="2" opacity="0.35"/>
+            <text x="400" y="516" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="6" text-anchor="middle" fill="#8a7a6c">MUEBLES ARTESANALES</text>
+          </svg>
         </div>
         <div class="card-info">
           <h3>Mueblería Salmerón</h3>
@@ -1043,8 +1068,9 @@ footer{border-top:1px solid var(--border);padding:44px 0}
     </div>
 
     <div class="modal-body">
-      <div class="modal-img-container">
+      <div class="modal-img-container" id="modalImgContainer">
         <img src="" alt="Imagen del proyecto" id="modalImg">
+        <div id="modalLogoSvg" style="display:none; width:100%; height:100%;"></div>
       </div>
       <div class="modal-text-content">
 
@@ -1108,97 +1134,6 @@ filters.forEach(btn => {
   });
 });
 
-/* ===== CARGA DE IMÁGENES CON MÚLTIPLES RUTAS + LOGO SVG DE RESPALDO ===== */
-function svgToDataUri(svg) {
-  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-}
-
-const FALLBACK_SVGS = {
-  gaia: svgToDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-    <defs>
-      <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#e2d6c1"/>
-        <stop offset="1" stop-color="#d2c2a8"/>
-      </linearGradient>
-    </defs>
-    <rect width="800" height="600" fill="url(#g)"/>
-    <circle cx="400" cy="262" r="62" fill="none" stroke="#2c2a26" stroke-width="7"/>
-    <path d="M400 300 C400 262 372 240 348 232 C370 266 378 292 400 300 Z" fill="#2c2a26"/>
-    <path d="M400 300 C400 262 428 240 452 232 C430 266 422 292 400 300 Z" fill="#2c2a26"/>
-    <text x="400" y="432" font-family="Helvetica, Arial, sans-serif" font-size="72" font-weight="700" letter-spacing="16" text-anchor="middle" fill="#2c2a26">GAIA</text>
-    <text x="400" y="476" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="7" text-anchor="middle" fill="#6f6656">DISEÑO NATURAL</text>
-  </svg>`),
-  muebleria: svgToDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-    <rect width="800" height="600" fill="#f4f4f4"/>
-    <g fill="none" stroke="#4a3b33" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M330 250 L330 190 Q330 176 344 176 L456 176 Q470 176 470 190 L470 250"/>
-      <path d="M312 250 L488 250"/>
-      <path d="M330 276 L330 318"/>
-      <path d="M470 276 L470 318"/>
-    </g>
-    <text x="400" y="402" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#3c2f28">MUEBLERÍA</text>
-    <text x="400" y="458" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" letter-spacing="9" text-anchor="middle" fill="#3c2f28">SALMERÓN</text>
-    <line x1="250" y1="486" x2="550" y2="486" stroke="#3c2f28" stroke-width="2" opacity="0.35"/>
-    <text x="400" y="516" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="6" text-anchor="middle" fill="#8a7a6c">MUEBLES ARTESANALES</text>
-  </svg>`)
-};
-
-const IMAGE_CANDIDATES = {
-  gaia: [
-    'https://raw.githubusercontent.com/genesa939/TheGenStudio/main/Imagen%20de%20WhatsApp%202026-11-22%20a%20las%207.59.08%20AM.jpeg',
-    'https://raw.githubusercontent.com/genesa939/TheGenStudio/refs/heads/main/Imagen%20de%20WhatsApp%202026-11-22%20a%20las%207.59.08%20AM.jpeg',
-    'https://raw.githubusercontent.com/genesa939/TheGenStudio/principal/Imagen%20de%20WhatsApp%202026-11-22%20a%20las%207.59.08%20AM.jpeg',
-    'https://raw.githubusercontent.com/genesa939/TheGenStudio/master/Imagen%20de%20WhatsApp%202026-11-22%20a%20las%207.59.08%20AM.jpeg',
-    'Imagen de WhatsApp 2026-11-22 a las 7.59.08 AM.jpeg',
-    'gaia.jpg', 'gaia.jpeg', 'gaia.png',
-    'img/gaia.jpg', 'img/gaia.png'
-  ],
-  muebleria: [
-    'https://raw.githubusercontent.com/genesa939/TheGenStudio/main/logo.png',
-    'https://raw.githubusercontent.com/genesa939/TheGenStudio/refs/heads/main/logo.png',
-    'https://raw.githubusercontent.com/genesa939/TheGenStudio/principal/logo.png',
-    'https://raw.githubusercontent.com/genesa939/TheGenStudio/master/logo.png',
-    'logo.png', 'Logo.png', 'logo.jpg', 'logo.jpeg',
-    'muebleria.png', 'muebleria.jpg',
-    'img/logo.png', 'img/muebleria.png'
-  ]
-};
-
-const resolvedImages = {};
-
-function attachImageChain(imgEl, key) {
-  const list = IMAGE_CANDIDATES[key] || [];
-  const fallback = FALLBACK_SVGS[key] || '';
-  let i = 0;
-
-  imgEl.onload = function () {
-    resolvedImages[key] = imgEl.currentSrc || imgEl.src;
-  };
-
-  imgEl.onerror = function () {
-    i++;
-    if (i < list.length) {
-      imgEl.src = list[i];
-    } else {
-      imgEl.onerror = null;
-      imgEl.src = fallback;
-      resolvedImages[key] = fallback;
-    }
-  };
-
-  if (list.length) {
-    imgEl.src = list[0];
-  } else {
-    imgEl.src = fallback;
-    resolvedImages[key] = fallback;
-  }
-}
-
-/* Cargar imágenes de las tarjetas */
-document.querySelectorAll('img[data-img-key]').forEach(img => {
-  attachImageChain(img, img.dataset.imgKey);
-});
-
 /* ===== LÓGICA DEL MODAL Y PESTAÑAS ===== */
 
 const projectsData = {
@@ -1206,19 +1141,17 @@ const projectsData = {
     title: 'Identidad Visual - Gaia',
     category: 'Diseño Gráfico',
     description: 'Creación de una identidad visual completa para Gaia, una marca enfocada en lo natural. Se desarrolló el logotipo, la paleta de colores, tipografía y aplicaciones de marca, buscando transmitir confianza, frescura y conexión con la naturaleza.',
-    img: null,
     pdf: './Manual%20de%20Gaia.pdf',
-    fit: 'contain',
-    bg: '#d9cbb6'
+    bg: '#d9cbb6',
+    isSvg: true
   },
   muebleria: {
     title: 'Identidad Visual - Mueblería Salmerón',
     category: 'Diseño Gráfico',
     description: 'Diseño de identidad visual para Mueblería Salmerón. Un proyecto enfocado en resaltar la tradición y calidad de los muebles artesanales, combinando tipografías clásicas con un estilo moderno y minimalista.',
-    img: null,
     pdf: null,
-    fit: 'contain',
-    bg: '#f4f4f4'
+    bg: '#f4f4f4',
+    isSvg: true
   },
   ilustrada: {
     title: 'Ilustrada',
@@ -1252,6 +1185,8 @@ const projectsData = {
 const modal = document.getElementById('projectModal');
 const modalClose = document.getElementById('modalClose');
 const modalImg = document.getElementById('modalImg');
+const modalImgContainer = document.getElementById('modalImgContainer');
+const modalLogoSvg = document.getElementById('modalLogoSvg');
 const modalTitle = document.getElementById('modalTitle');
 const modalCategory = document.getElementById('modalCategory');
 const modalDescription = document.getElementById('modalDescription');
@@ -1277,27 +1212,26 @@ function openProject(projectId) {
   modalTitle.textContent = data.title;
   modalCategory.textContent = data.category;
   modalDescription.textContent = data.description;
+  modalImgContainer.style.background = data.bg;
 
-  modalImg.style.objectFit = data.fit;
-  modalImg.parentElement.style.background = data.bg;
-
-  modalImg.onerror = null;
-  modalImg.onload = null;
-  modalImg.style.opacity = '0';
-
-  setTimeout(() => {
-    if (IMAGE_CANDIDATES[projectId]) {
-      const known = resolvedImages[projectId];
-      if (known) {
-        modalImg.src = known;
-      } else {
-        attachImageChain(modalImg, projectId);
-      }
-    } else {
+  if (data.isSvg) {
+    // Usar el SVG que ya está en la tarjeta correspondiente
+    modalImg.style.display = 'none';
+    modalImg.src = '';
+    modalLogoSvg.style.display = 'block';
+    const cardSvg = document.querySelector(`.card[data-project-id="${projectId}"] .logo-visual svg`);
+    modalLogoSvg.innerHTML = cardSvg ? cardSvg.outerHTML : '';
+  } else {
+    modalLogoSvg.style.display = 'none';
+    modalLogoSvg.innerHTML = '';
+    modalImg.style.display = 'block';
+    modalImg.style.objectFit = data.fit;
+    modalImg.style.opacity = '0';
+    setTimeout(() => {
       modalImg.src = data.img;
-    }
-    modalImg.style.opacity = '1';
-  }, 150);
+      modalImg.style.opacity = '1';
+    }, 150);
+  }
 
   if (data.pdf) {
     modalPdfLink.href = data.pdf;
