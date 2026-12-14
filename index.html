@@ -223,7 +223,7 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.08;letter-spacing:-.02em}
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: 60px;
+  padding-top: 60px; 
 }
 
 .hero h1{
@@ -581,7 +581,7 @@ footer{border-top:1px solid var(--border);padding:44px 0}
   border-radius: 14px; width: 90%; max-width: 800px;
   max-height: 90vh; overflow-y: auto; position: relative;
   box-shadow: 15px 15px 0 rgba(0,0,0,0.4), 0 0 50px -10px rgba(179,151,226,0.3);
-  transform: translateY(30px) scale(0.95);
+  transform: translateY(30px) scale(0.95); 
   transition: transform 0.4s var(--ease);
 }
 .modal-overlay.active .modal-box { transform: translateY(0) scale(1); }
@@ -630,15 +630,15 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 
 .modal-body { padding: 0 0 40px 0; }
 .modal-img-container {
-  width: 100%;
-  aspect-ratio: 16/9;
+  width: 100%; 
+  aspect-ratio: 16/9; 
   overflow: hidden;
   background: #1d4ed8; border-bottom: 2px solid #000;
   position: relative;
   display: flex; align-items: center; justify-content: center;
 }
-.modal-img-container img {
-  width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s ease;
+.modal-img-container img { 
+  width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s ease; 
 }
 
 .modal-text-content { padding: 40px; color: #d1d1d1; }
@@ -653,7 +653,7 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 .modal-category {
   display: inline-block; font-size: 0.85rem; color: var(--accent);
   border: 1px solid var(--accent); padding: 4px 12px;
-  border-radius: 100px;
+  border-radius: 100px; 
 }
 .modal-text-content p { color: #a6a5b8; font-size: 1rem; line-height: 1.7; }
 
@@ -665,7 +665,7 @@ footer{border-top:1px solid var(--border);padding:44px 0}
     padding: 40px 0;
     gap: 30px;
   }
-
+  
   .floating-window{
     position: relative;
     left: auto;
@@ -691,7 +691,7 @@ footer{border-top:1px solid var(--border);padding:44px 0}
   }
   .hero-content {
     align-items: center;
-    padding-top: 0;
+    padding-top: 0; 
   }
   .hero .lead {
     margin: 0 auto 40px;
@@ -702,7 +702,7 @@ footer{border-top:1px solid var(--border);padding:44px 0}
   .hero-image {
     max-width: 400px;
     margin: 0 auto;
-    aspect-ratio: 1/1;
+    aspect-ratio: 1/1; 
   }
   .grid,.services{grid-template-columns:repeat(2,1fr)}
 }
@@ -722,14 +722,14 @@ footer{border-top:1px solid var(--border);padding:44px 0}
   .grid,.services{grid-template-columns:1fr}
   .hero-meta{gap:28px;margin-top:40px}
   .hero-meta div strong{font-size:1.5rem}
-
+  
   .main-window-content{
     grid-template-columns: 1fr;
     padding: 25px;
     gap: 25px;
     text-align: center;
   }
-
+  
   .about-image-wrapper{
     max-width: 250px;
     margin: 0 auto;
@@ -737,7 +737,7 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 
   .modal-text-content { padding: 25px; }
   .modal-text-content h2 { font-size: 1.8rem; }
-
+  
   .modal-header { flex-direction: column; gap: 15px; padding: 15px; }
   .modal-header-left { flex-direction: column; gap: 15px; }
   .modal-header-tabs { flex-wrap: wrap; justify-content: center; }
@@ -783,7 +783,7 @@ footer{border-top:1px solid var(--border);padding:44px 0}
   <div class="hero-orb"></div>
   <div class="hero-orb two"></div>
   <div class="container hero-grid">
-
+    
     <div class="hero-content">
       <h1 class="reveal">The <br>Gen <em>Studio</em>.</h1>
       <p class="lead reveal">
@@ -825,12 +825,13 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 
     <div class="grid" id="grid">
 
-      <!-- PROYECTO 1: GAIA (con tu dirección exacta) -->
+      <!-- PROYECTO 1: GAIA -->
       <article class="card reveal" data-cat="grafico" data-project-id="gaia">
-        <div class="card-visual logo-visual" style="background:#d9cbb6;">
-          <img src="https://raw.githubusercontent.com/genesa939/TheGenStudio/principal/Imagen%20de%20WhatsApp%202026-11-22%20a%20las%207.59.08%20AM.jpeg"
-               alt="Logo Gaia"
-               style="width: 100%; height: 100%; object-fit: contain;">
+        <div class="card-visual logo-visual">
+          <!-- Enlace Raw oficial de GitHub -->
+          <img src="https://raw.githubusercontent.com/genesa939/TheGenStudio/principal/Imagen%20de%20WhatsApp%202026-11-22%20a%20las%207.59.08%20AM.jpeg" 
+               onerror="this.style.display='none'; this.parentElement.style.background='#d9cbb6'; this.parentElement.innerHTML='<span style=\'color:#0b1124; font-weight:bold;\'>Logo Gaia</span>';"
+               alt="Logo Gaia" style="width: 100%; height: 100%; object-fit: contain;">
         </div>
         <div class="card-info">
           <h3>Gaia</h3>
@@ -838,12 +839,13 @@ footer{border-top:1px solid var(--border);padding:44px 0}
         </div>
       </article>
 
-      <!-- PROYECTO 2: MUEBLERÍA SALMERÓN (con tu dirección exacta) -->
+      <!-- PROYECTO 2: MUEBLERÍA SALMERÓN -->
       <article class="card reveal" data-cat="grafico" data-project-id="muebleria">
         <div class="card-visual logo-visual" style="background: #f4f4f4;">
-          <img src="https://raw.githubusercontent.com/genesa939/TheGenStudio/principal/logo.png"
-               alt="Logo Mueblería Salmerón"
-               style="width: 100%; height: 100%; object-fit: contain;">
+          <!-- Enlace Raw oficial de GitHub -->
+          <img src="https://raw.githubusercontent.com/genesa939/TheGenStudio/principal/logo.png" 
+               onerror="this.style.display='none'; this.parentElement.style.background='#f4f4f4'; this.parentElement.innerHTML='<span style=\'color:#0b1124; font-weight:bold;\'>Logo Mueblería</span>';"
+               alt="Logo Mueblería Salmerón" style="width: 100%; height: 100%; object-fit: contain;">
         </div>
         <div class="card-info">
           <h3>Mueblería Salmerón</h3>
@@ -891,7 +893,7 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 <!-- ============ SOBRE MÍ ============ -->
 <section class="section" id="sobre-mi">
   <div class="container about-container">
-
+    
     <div class="floating-window window-left reveal">
       <div class="window-header">
         <div class="window-dots">
@@ -915,19 +917,19 @@ footer{border-top:1px solid var(--border);padding:44px 0}
         </div>
         <span class="window-title">Sobre mí</span>
       </div>
-
+      
       <div class="main-window-content">
         <div class="about-image-wrapper">
           <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop" alt="Avatar de Génesis">
         </div>
-
+        
         <div class="about-text-content">
           <h2>Hola, <strong>soy Génesis.</strong></h2>
           <p>
             Me apasiona crear y experimentar con distintas formas de comunicación visual y digital. Mi trabajo nace de la curiosidad, la creatividad y las ganas de transformar ideas en algo que pueda verse, sentirse y conectar. Me obsesionan la composición, los pequeños detalles y esas decisiones que quizá nadie nota conscientemente, pero que hacen que una pieza se sienta diferente.
          </p>
           <p>
-         Creo en el diseño como una herramienta estratégica: <strong>bonito, sí, pero sobre todo con intención.</strong> Cada color, forma, tipografía e imagen tiene un propósito; cada proyecto es una oportunidad para encontrar la manera más auténtica de contar una historia.
+         Creo en el diseño como una herramienta estratégica: <strong>bonito, sí, pero sobre todo con intención.</strong> Cada color, forma, tipografía e imagen tiene un propósito; cada proyecto es una oportunidad para encontrar la manera más auténtica de contar una historia.  
         </p>
           <p>
             <strong>The Gen Studio</strong> es el espacio donde exploro, creo y convierto ideas en experiencias visuales útiles.
@@ -1045,20 +1047,20 @@ footer{border-top:1px solid var(--border);padding:44px 0}
       </div>
       <button class="modal-close" id="modalClose" aria-label="Cerrar modal">✕</button>
     </div>
-
+    
     <div class="modal-body">
       <div class="modal-img-container">
         <img src="" alt="Imagen del proyecto" id="modalImg">
       </div>
       <div class="modal-text-content">
-
+        
         <div class="modal-top-meta">
           <span class="modal-category" id="modalCategory">Categoría</span>
         </div>
 
         <h2 id="modalTitle">Título del Proyecto</h2>
         <p id="modalDescription">Descripción del proyecto aquí...</p>
-
+        
         <a href="#" id="modalPdfLink" class="btn btn-primary" style="display: none; margin-top: 25px;" target="_blank">
           📄 Ver Manual de Marca (PDF)
         </a>
@@ -1171,35 +1173,43 @@ const modalDescription = document.getElementById('modalDescription');
 const modalPdfLink = document.getElementById('modalPdfLink');
 const modalHeaderTabs = document.getElementById('modalHeaderTabs');
 
+// Función principal para abrir/cambiar proyecto
 function openProject(projectId) {
   const data = projectsData[projectId];
-  if (!data) return;
+  if(!data) return;
 
+  // Restaurar imagen
+  modalImg.style.display = 'block';
+
+  // Pestañas en el Header
   modalHeaderTabs.innerHTML = '';
-  const headerProjects = ['gaia', 'muebleria'];
-
+  const headerProjects = ['gaia', 'muebleria']; 
+  
   headerProjects.forEach(id => {
     const p = projectsData[id];
     const btn = document.createElement('button');
     btn.className = `modal-header-tab ${id === projectId ? 'active' : ''}`;
-    btn.textContent = p.title.split(' - ')[1] || p.title;
+    btn.textContent = p.title.split(' - ')[1] || p.title; 
     btn.onclick = () => openProject(id);
     modalHeaderTabs.appendChild(btn);
   });
 
+  // Llenar datos
   modalTitle.textContent = data.title;
   modalCategory.textContent = data.category;
   modalDescription.textContent = data.description;
-
+  
   modalImg.style.objectFit = data.fit;
   modalImg.parentElement.style.background = data.bg;
-
+  
+  // Transición suave
   modalImg.style.opacity = '0';
   setTimeout(() => {
     modalImg.src = data.img;
     modalImg.style.opacity = '1';
   }, 150);
 
+  // Botón PDF
   if (data.pdf) {
     modalPdfLink.href = data.pdf;
     modalPdfLink.style.display = 'inline-flex';
@@ -1208,6 +1218,7 @@ function openProject(projectId) {
   }
 }
 
+// Escuchar clics en las tarjetas
 cards.forEach(card => {
   card.addEventListener('click', () => {
     const projectId = card.dataset.projectId;
@@ -1219,6 +1230,7 @@ cards.forEach(card => {
   });
 });
 
+// Cerrar Modal
 function closeModal() {
   modal.classList.remove('active');
   document.body.style.overflow = '';
