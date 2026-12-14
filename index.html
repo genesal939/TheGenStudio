@@ -339,19 +339,16 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.08;letter-spacing:-.02em}
 
 /* Estilos para tarjetas con Logo SVG */
 .logo-visual {
-  background: linear-gradient(135deg, #101822 0%, #1a241c 100%);
-  padding: 35px;
+  background: #d9c6b1;
+  padding: 0;
 }
 .logo-visual svg {
   position: relative;
   z-index: 2;
-  border-radius: 8px;
-  box-shadow: 0 15px 30px rgba(0,0,0,0.6), 0 0 40px -10px rgba(217, 203, 182, 0.2);
-  border: 2px solid rgba(255,255,255,0.05);
-  transition: transform .7s var(--ease);
   display: block;
   width: 100%;
   height: 100%;
+  transition: transform .7s var(--ease);
 }
 .card:hover .logo-visual svg {
   transform: scale(1.05) translateY(-5px);
@@ -831,16 +828,24 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 
     <div class="grid" id="grid">
 
-      <!-- PROYECTO 1: GAIA (SVG integrado) -->
+      <!-- PROYECTO 1: GAIA (Logo real recreado en SVG) -->
       <article class="card reveal" data-cat="grafico" data-project-id="gaia">
         <div class="card-visual logo-visual">
-          <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-            <rect width="800" height="600" fill="#d9cbb6"/>
-            <circle cx="400" cy="262" r="62" fill="none" stroke="#2c2a26" stroke-width="7"/>
-            <path d="M400 300 C400 262 372 240 348 232 C370 266 378 292 400 300 Z" fill="#2c2a26"/>
-            <path d="M400 300 C400 262 428 240 452 232 C430 266 422 292 400 300 Z" fill="#2c2a26"/>
-            <text x="400" y="432" font-family="Helvetica, Arial, sans-serif" font-size="72" font-weight="700" letter-spacing="16" text-anchor="middle" fill="#2c2a26">GAIA</text>
-            <text x="400" y="476" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="7" text-anchor="middle" fill="#6f6656">DISEÑO NATURAL</text>
+          <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <!-- Fondo beige -->
+            <rect width="800" height="600" fill="#d9c6b1"/>
+            <!-- Arco verde oliva (G abierta arriba a la derecha) -->
+            <path d="M 576 304 A 176 176 0 1 1 520 175.3"
+                  fill="none" stroke="#7c8f6e" stroke-width="10.5" stroke-linecap="butt"/>
+            <!-- Letra A negra + barra horizontal que cierra la G -->
+            <g fill="none" stroke="#141412" stroke-width="7.5" stroke-linecap="butt" stroke-linejoin="miter">
+              <!-- Pata izquierda de la A -->
+              <line x1="437" y1="137" x2="360" y2="492"/>
+              <!-- Pata derecha de la A (termina al tocar el arco verde) -->
+              <line x1="437" y1="137" x2="503" y2="446"/>
+              <!-- Barra horizontal desde la pata izquierda hasta el borde derecho del círculo -->
+              <line x1="401" y1="304" x2="576" y2="304"/>
+            </g>
           </svg>
         </div>
         <div class="card-info">
@@ -849,22 +854,12 @@ footer{border-top:1px solid var(--border);padding:44px 0}
         </div>
       </article>
 
-      <!-- PROYECTO 2: MUEBLERÍA SALMERÓN (SVG integrado) -->
+      <!-- PROYECTO 2: MUEBLERÍA SALMERÓN -->
       <article class="card reveal" data-cat="grafico" data-project-id="muebleria">
         <div class="card-visual logo-visual" style="background: #f4f4f4;">
-          <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-            <rect width="800" height="600" fill="#f4f4f4"/>
-            <g fill="none" stroke="#4a3b33" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M330 250 L330 190 Q330 176 344 176 L456 176 Q470 176 470 190 L470 250"/>
-              <path d="M312 250 L488 250"/>
-              <path d="M330 276 L330 318"/>
-              <path d="M470 276 L470 318"/>
-            </g>
-            <text x="400" y="402" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#3c2f28">MUEBLERÍA</text>
-            <text x="400" y="458" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" letter-spacing="9" text-anchor="middle" fill="#3c2f28">SALMERÓN</text>
-            <line x1="250" y1="486" x2="550" y2="486" stroke="#3c2f28" stroke-width="2" opacity="0.35"/>
-            <text x="400" y="516" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="6" text-anchor="middle" fill="#8a7a6c">MUEBLES ARTESANALES</text>
-          </svg>
+          <img src="https://raw.githubusercontent.com/genesa939/TheGenStudio/main/logo.png"
+               onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/genesa939/TheGenStudio/principal/logo.png';"
+               alt="Logo Mueblería Salmerón" style="width: 100%; height: 100%; object-fit: contain; padding: 35px;">
         </div>
         <div class="card-info">
           <h3>Mueblería Salmerón</h3>
@@ -1142,16 +1137,17 @@ const projectsData = {
     category: 'Diseño Gráfico',
     description: 'Creación de una identidad visual completa para Gaia, una marca enfocada en lo natural. Se desarrolló el logotipo, la paleta de colores, tipografía y aplicaciones de marca, buscando transmitir confianza, frescura y conexión con la naturaleza.',
     pdf: './Manual%20de%20Gaia.pdf',
-    bg: '#d9cbb6',
+    bg: '#d9c6b1',
     isSvg: true
   },
   muebleria: {
     title: 'Identidad Visual - Mueblería Salmerón',
     category: 'Diseño Gráfico',
     description: 'Diseño de identidad visual para Mueblería Salmerón. Un proyecto enfocado en resaltar la tradición y calidad de los muebles artesanales, combinando tipografías clásicas con un estilo moderno y minimalista.',
+    img: 'https://raw.githubusercontent.com/genesa939/TheGenStudio/main/logo.png',
     pdf: null,
-    bg: '#f4f4f4',
-    isSvg: true
+    fit: 'contain',
+    bg: '#f4f4f4'
   },
   ilustrada: {
     title: 'Ilustrada',
@@ -1215,7 +1211,6 @@ function openProject(projectId) {
   modalImgContainer.style.background = data.bg;
 
   if (data.isSvg) {
-    // Usar el SVG que ya está en la tarjeta correspondiente
     modalImg.style.display = 'none';
     modalImg.src = '';
     modalLogoSvg.style.display = 'block';
