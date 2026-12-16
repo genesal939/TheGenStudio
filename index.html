@@ -337,6 +337,42 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.08;letter-spacing:-.02em}
   color:rgba(0,0,0,.32);line-height:1;letter-spacing:-.05em;
 }
 
+/* Ajuste exclusivo para la tarjeta de GAIA: área cuadrada para mostrar el logo completo */
+.card[data-project-id="gaia"] .card-visual {
+  aspect-ratio: 1 / 1;
+  min-height: 320px;
+  padding: 18px;
+}
+.card[data-project-id="gaia"] .card-visual img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Ajuste exclusivo para Mueblería Salmerón: mostrar el logo entero */
+.card[data-project-id="muebleria"] .card-visual {
+  aspect-ratio: 1 / 1;
+  min-height: 320px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.card[data-project-id="muebleria"] .card-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  margin: auto;
+}
+
 /* Estilos para tarjetas con logos: centrados y completos */
 .logo-visual {
   background: linear-gradient(135deg, #101822 0%, #1a241c 100%);
@@ -854,7 +890,7 @@ footer{border-top:1px solid var(--border);padding:44px 0}
         <div class="card-visual logo-visual" style="background: #f4f4f4;">
           <!-- Enlace Raw oficial de GitHub -->
           <img
-            src="https://raw.githubusercontent.com/genesal939/TheGenStudio/principal/logo.png"
+            src="https://raw.githubusercontent.com/genesal939/TheGenStudio/main/Muebleria/logo.png"
             onerror="this.style.display='none'; this.parentElement.style.background='#f4f4f4'; this.parentElement.innerHTML='<span style=\'color:#0b1124; font-weight:bold;\'>Logo Mueblería</span>';"
             alt="Logo Mueblería Salmerón"
             loading="lazy">
@@ -1134,7 +1170,7 @@ const projectsData = {
     title: 'Identidad Visual - Gaia',
     category: 'Diseño Gráfico',
     description: 'Creación de una identidad visual completa para Gaia, una marca enfocada en lo natural. Se desarrolló el logotipo, la paleta de colores, tipografía y aplicaciones de marca, buscando transmitir confianza, frescura y conexión con la naturaleza.',
-    img: 'https://raw.githubusercontent.com/genesal939/TheGenStudio/principal/GAIA/Logotipo%20de%20Gaia.jpeg',
+    img: 'https://raw.githubusercontent.com/genesal939/TheGenStudio/main/GAIA/Gaia%20logo.jpeg',
     pdf: 'https://raw.githubusercontent.com/genesal939/TheGenStudio/principal/Manual%20Gaia.pdf',
     fit: 'contain',
     bg: '#d9cbb6'
@@ -1143,7 +1179,7 @@ const projectsData = {
     title: 'Identidad Visual - Mueblería Salmerón',
     category: 'Diseño Gráfico',
     description: 'Diseño de identidad visual para Mueblería Salmerón. Un proyecto enfocado en resaltar la tradición y calidad de los muebles artesanales, combinando tipografías clásicas con un estilo moderno y minimalista.',
-    img: 'https://raw.githubusercontent.com/genesal939/TheGenStudio/principal/logo.png',
+    img: 'https://raw.githubusercontent.com/genesal939/TheGenStudio/main/Muebleria/logo.png',
     pdf: null,
     fit: 'contain',
     bg: '#f4f4f4'
