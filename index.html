@@ -337,40 +337,210 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.08;letter-spacing:-.02em}
   color:rgba(0,0,0,.32);line-height:1;letter-spacing:-.05em;
 }
 
-/* Ajuste exclusivo para la tarjeta de GAIA: área cuadrada para mostrar el logo completo */
-.card[data-project-id="gaia"] .card-visual {
-  aspect-ratio: 1 / 1;
-  min-height: 320px;
+/* ===== TARJETA DE CONTENIDO AUDIOVISUAL / MOTION GRAPHICS ===== */
+.motion-visual {
+  background: linear-gradient(135deg, #f15b35 0%, #bd263f 55%, #24152f 100%);
   padding: 18px;
 }
-.card[data-project-id="gaia"] .card-visual img {
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
+.motion-poster {
+  position: relative;
+  width: auto;
+  height: 92%;
+  aspect-ratio: 9 / 16;
   max-height: 100%;
-  object-fit: contain;
-  object-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 10px;
+  color: #fff4e8;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255,220,145,.45), transparent 28%),
+    repeating-linear-gradient(0deg, transparent 0 34px, rgba(255,255,255,.09) 35px 36px),
+    linear-gradient(160deg, #ff7043, #b82042 72%, #32172f);
+  box-shadow: 0 14px 32px rgba(0,0,0,.3);
 }
+.motion-kicker, .motion-caption {
+  font-size: .48rem;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+.motion-poster strong {
+  font-size: clamp(1.2rem, 3vw, 2.4rem);
+  line-height: .95;
+  letter-spacing: -.04em;
+  text-shadow: 0 3px 12px rgba(0,0,0,.22);
+}
+.motion-play {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding-left: 3px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+  background: rgba(18,15,35,.35);
+  font-size: 1rem;
+}
+.motion-card { cursor: default; }
+.motion-card:hover { cursor: default; }
 
-/* Ajuste exclusivo para Mueblería Salmerón: mostrar el logo entero */
-.card[data-project-id="muebleria"] .card-visual {
-  aspect-ratio: 1 / 1;
-  min-height: 320px;
-  padding: 18px;
+/* ===== GALERÍA DE MOTION GRAPHICS ===== */
+.motion-card { cursor: pointer; }
+.motion-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+
+.motion-gallery-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(7, 10, 24, .88);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.motion-gallery-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.motion-gallery-panel {
+  width: min(1080px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: #11182d;
+  box-shadow: 0 24px 80px rgba(0,0,0,.45);
+  transform: translateY(18px) scale(.98);
+  transition: transform .3s ease;
+}
+.motion-gallery-overlay.active .motion-gallery-panel {
+  transform: translateY(0) scale(1);
+}
+.motion-gallery-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.motion-gallery-heading h2 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-family: var(--font-head);
+}
+.motion-gallery-heading p {
+  margin: 0;
+  color: var(--muted);
+}
+.motion-gallery-close {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.motion-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 20px;
+}
+.motion-gallery-item {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(255,255,255,.04);
+  cursor: pointer;
+  transition: transform .25s ease, border-color .25s ease;
+}
+.motion-gallery-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+}
+.motion-gallery-thumb {
+  aspect-ratio: 9 / 14;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background: #171326;
 }
-.card[data-project-id="muebleria"] .card-visual img {
+.motion-gallery-thumb img {
   display: block;
   width: 100%;
   height: 100%;
-  max-width: 100%;
-  max-height: 100%;
   object-fit: contain;
-  object-position: center center;
-  margin: auto;
+}
+.motion-gallery-caption {
+  padding: 13px 15px 15px;
+}
+.motion-gallery-caption h3 {
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 1rem;
+}
+.motion-gallery-caption span {
+  color: var(--muted);
+  font-size: .82rem;
+}
+.motion-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(4,6,15,.94);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+.motion-lightbox.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.motion-lightbox img {
+  display: block;
+  max-width: min(92vw, 650px);
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 20px 70px rgba(0,0,0,.55);
+}
+.motion-lightbox-close {
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+  color: white;
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .motion-gallery-overlay { padding: 10px; }
+  .motion-gallery-panel { padding: 18px; max-height: 94vh; }
+  .motion-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .motion-gallery-caption { padding: 10px; }
+  .motion-gallery-caption h3 { font-size: .9rem; }
 }
 
 /* Estilos para tarjetas con logos: centrados y completos */
@@ -864,6 +1034,7 @@ footer{border-top:1px solid var(--border);padding:44px 0}
       <button class="filter" data-filter="grafico">Diseño Gráfico</button>
       <button class="filter" data-filter="ilustracion">Ilustración</button>
       <button class="filter" data-filter="web">Diseño Web</button>
+      <button class="filter" data-filter="motion">Motion Graphics</button>
     </div>
 
     <div class="grid" id="grid">
@@ -889,9 +1060,11 @@ footer{border-top:1px solid var(--border);padding:44px 0}
       <article class="card reveal" data-cat="grafico" data-project-id="muebleria">
         <div class="card-visual logo-visual" style="background: #f4f4f4;">
           <!-- Enlace Raw oficial de GitHub -->
-         <img src="./Muebleria/logo.png"
-     alt="Logo Mueblería Salmerón"
-     style="width:100%; height:100%; object-fit:contain; object-position:center;">
+          <img
+            src="https://raw.githubusercontent.com/genesal939/TheGenStudio/main/Muebleria/logo.png"
+            onerror="this.style.display='none'; this.parentElement.style.background='#f4f4f4'; this.parentElement.innerHTML='<span style=\'color:#0b1124; font-weight:bold;\'>Logo Mueblería</span>';"
+            alt="Logo Mueblería Salmerón"
+            loading="lazy">
 
         </div>
         <div class="card-info">
@@ -930,6 +1103,22 @@ footer{border-top:1px solid var(--border);padding:44px 0}
         <div class="card-info">
           <h3>Ruta — App Web</h3>
           <p>Diseño Web <i></i> 2026</p>
+        </div>
+      </article>
+
+      <!-- CONTENIDO AUDIOVISUAL / MOTION GRAPHICS -->
+      <article class="card reveal motion-card" data-cat="motion" data-project-id="motion" role="button" tabindex="0" aria-label="Abrir galería de Motion Graphics">
+        <div class="card-visual motion-visual">
+          <div class="motion-poster">
+            <span class="motion-kicker">THE GEN STUDIO</span>
+            <strong>MOTION<br>GRAPHICS</strong>
+            <span class="motion-play" aria-hidden="true">▶</span>
+            <span class="motion-caption">REELS · ANIMACIÓN · VIDEO</span>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3>Contenido Audiovisual</h3>
+          <p>Motion Graphics <i></i> 1 proyecto</p>
         </div>
       </article>
 
@@ -1082,6 +1271,37 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 </footer>
 
 <!-- ============ MODAL DE PROYECTOS ============ -->
+<!-- GALERÍA MOTION GRAPHICS -->
+<div class="motion-gallery-overlay" id="motionGallery" aria-hidden="true">
+  <section class="motion-gallery-panel" role="dialog" aria-modal="true" aria-labelledby="motionGalleryTitle">
+    <div class="motion-gallery-heading">
+      <div>
+        <p class="eyebrow">THE GEN STUDIO · PORTAFOLIO</p>
+        <h2 id="motionGalleryTitle">Motion Graphics</h2>
+        <p>Animación, reels y contenido audiovisual.</p>
+      </div>
+      <button class="motion-gallery-close" id="motionGalleryClose" aria-label="Cerrar galería">✕</button>
+    </div>
+
+    <div class="motion-gallery-grid">
+      <article class="motion-gallery-item" data-motion-src="https://raw.githubusercontent.com/genesal939/TheGenStudio/main/Motions%20Graphics/Verano%20(1).gif" data-motion-title="Verano">
+        <div class="motion-gallery-thumb">
+          <img src="https://raw.githubusercontent.com/genesal939/TheGenStudio/main/Motions%20Graphics/Verano%20(1).gif" alt="Animación Verano" loading="lazy">
+        </div>
+        <div class="motion-gallery-caption">
+          <h3>Verano</h3>
+          <span>Motion Graphics · GIF</span>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+
+<div class="motion-lightbox" id="motionLightbox" aria-hidden="true">
+  <button class="motion-lightbox-close" id="motionLightboxClose" aria-label="Cerrar animación">✕</button>
+  <img id="motionLightboxImg" src="" alt="Animación ampliada">
+</div>
+
 <div class="modal-overlay" id="projectModal">
   <div class="modal-box">
     <div class="modal-header">
@@ -1159,6 +1379,49 @@ filters.forEach(btn => {
       }
     });
   });
+});
+
+/* ===== GALERÍA INTERACTIVA DE MOTION GRAPHICS ===== */
+const motionGallery = document.getElementById('motionGallery');
+const motionGalleryClose = document.getElementById('motionGalleryClose');
+const motionLightbox = document.getElementById('motionLightbox');
+const motionLightboxImg = document.getElementById('motionLightboxImg');
+const motionLightboxClose = document.getElementById('motionLightboxClose');
+
+function openMotionGallery() {
+  motionGallery.classList.add('active');
+  motionGallery.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+function closeMotionGallery() {
+  motionGallery.classList.remove('active');
+  motionGallery.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  closeMotionLightbox();
+}
+function openMotionLightbox(src, title) {
+  motionLightboxImg.src = src;
+  motionLightboxImg.alt = title || 'Animación ampliada';
+  motionLightbox.classList.add('active');
+  motionLightbox.setAttribute('aria-hidden', 'false');
+}
+function closeMotionLightbox() {
+  motionLightbox.classList.remove('active');
+  motionLightbox.setAttribute('aria-hidden', 'true');
+  motionLightboxImg.src = '';
+}
+motionGalleryClose.addEventListener('click', closeMotionGallery);
+motionGallery.addEventListener('click', (event) => {
+  if (event.target === motionGallery) closeMotionGallery();
+});
+document.querySelectorAll('.motion-gallery-item').forEach(item => {
+  item.addEventListener('click', () => {
+    openMotionLightbox(item.dataset.motionSrc, item.dataset.motionTitle);
+  });
+});
+motionLightboxClose.addEventListener('click', closeMotionLightbox);
+motionLightbox.addEventListener('click', (event) => {
+  if (event.target === motionLightbox) closeMotionLightbox();
 });
 
 /* ===== LÓGICA DEL MODAL Y PESTAÑAS ===== */
@@ -1267,14 +1530,27 @@ function openProject(projectId) {
 
 // Escuchar clics en las tarjetas
 cards.forEach(card => {
-  card.addEventListener('click', () => {
+  const activateCard = () => {
     const projectId = card.dataset.projectId;
+    if (projectId === 'motion') {
+      openMotionGallery();
+      return;
+    }
     if (projectId) {
       openProject(projectId);
       modal.classList.add('active');
       document.body.style.overflow = 'hidden';
     }
-  });
+  };
+  card.addEventListener('click', activateCard);
+  if (card.dataset.projectId === 'motion') {
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        activateCard();
+      }
+    });
+  }
 });
 
 // Cerrar Modal
@@ -1284,7 +1560,12 @@ function closeModal() {
 }
 modalClose.addEventListener('click', closeModal);
 modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('active')) closeModal(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (motionLightbox.classList.contains('active')) closeMotionLightbox();
+  else if (motionGallery.classList.contains('active')) closeMotionGallery();
+  else if (modal.classList.contains('active')) closeModal();
+});
 
 /* ===== ANIMACIÓN DE APARICIÓN AL SCROLL ===== */
 const io = new IntersectionObserver((entries) => {
