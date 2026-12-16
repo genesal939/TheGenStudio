@@ -477,7 +477,8 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.08;letter-spacing:-.02em}
   overflow: hidden;
   background: #171326;
 }
-.motion-gallery-thumb img {
+.motion-gallery-thumb img,
+.motion-gallery-thumb video {
   display: block;
   width: 100%;
   height: 100%;
@@ -512,9 +513,10 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.08;letter-spacing:-.02em}
   opacity: 1;
   pointer-events: auto;
 }
-.motion-lightbox img {
+.motion-lightbox img,
+.motion-lightbox video {
   display: block;
-  max-width: min(92vw, 650px);
+  max-width: min(92vw, 900px);
   max-height: 88vh;
   width: auto;
   height: auto;
@@ -1345,13 +1347,13 @@ footer{border-top:1px solid var(--border);padding:44px 0}
     </div>
 
     <div class="motion-gallery-grid">
-      <article class="motion-gallery-item" data-motion-src="https://raw.githubusercontent.com/genesal939/TheGenStudio/main/Motions%20Graphics/Verano%20(1).gif" data-motion-title="Verano">
+      <article class="motion-gallery-item" data-motion-src="https://raw.githubusercontent.com/genesal939/TheGenStudio/main/Motions%20Graphics/Verano.mp4" data-motion-title="Verano">
         <div class="motion-gallery-thumb">
-          <img src="https://raw.githubusercontent.com/genesal939/TheGenStudio/main/Motions%20Graphics/Verano%20(1).gif" alt="Animación Verano" loading="lazy">
+          <video src="https://raw.githubusercontent.com/genesal939/TheGenStudio/main/Motions%20Graphics/Verano.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Motion graphic Verano"></video>
         </div>
         <div class="motion-gallery-caption">
           <h3>Verano</h3>
-          <span>Motion Graphics · GIF</span>
+          <span>Motion Graphics · Video</span>
         </div>
       </article>
     </div>
@@ -1359,8 +1361,8 @@ footer{border-top:1px solid var(--border);padding:44px 0}
 </div>
 
 <div class="motion-lightbox" id="motionLightbox" aria-hidden="true">
-  <button class="motion-lightbox-close" id="motionLightboxClose" aria-label="Cerrar animación">✕</button>
-  <img id="motionLightboxImg" src="" alt="Animación ampliada">
+  <button class="motion-lightbox-close" id="motionLightboxClose" aria-label="Cerrar video">✕</button>
+  <video id="motionLightboxVideo" controls autoplay muted playsinline></video>
 </div>
 
 <div class="modal-overlay" id="projectModal">
@@ -1462,7 +1464,7 @@ filters.forEach(btn => {
 const motionGallery = document.getElementById('motionGallery');
 const motionGalleryClose = document.getElementById('motionGalleryClose');
 const motionLightbox = document.getElementById('motionLightbox');
-const motionLightboxImg = document.getElementById('motionLightboxImg');
+const motionLightboxVideo = document.getElementById('motionLightboxVideo');
 const motionLightboxClose = document.getElementById('motionLightboxClose');
 
 function openMotionGallery() {
@@ -1477,15 +1479,22 @@ function closeMotionGallery() {
   closeMotionLightbox();
 }
 function openMotionLightbox(src, title) {
-  motionLightboxImg.src = src;
-  motionLightboxImg.alt = title || 'Animación ampliada';
+  motionLightboxVideo.pause();
+  motionLightboxVideo.src = src;
+  motionLightboxVideo.setAttribute('aria-label', title || 'Video ampliado');
   motionLightbox.classList.add('active');
   motionLightbox.setAttribute('aria-hidden', 'false');
+  motionLightboxVideo.load();
+  motionLightboxVideo.play().catch(() => {
+    // Si el navegador bloquea la reproducción automática, el usuario puede usar Play.
+  });
 }
 function closeMotionLightbox() {
   motionLightbox.classList.remove('active');
   motionLightbox.setAttribute('aria-hidden', 'true');
-  motionLightboxImg.src = '';
+  motionLightboxVideo.pause();
+  motionLightboxVideo.removeAttribute('src');
+  motionLightboxVideo.load();
 }
 motionGalleryClose.addEventListener('click', closeMotionGallery);
 motionGallery.addEventListener('click', (event) => {
