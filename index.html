@@ -1402,7 +1402,6 @@ footer{border-top:1px solid var(--border);padding:44px 0}
   <div class="pdf-viewer-toolbar">
     <strong>Manual de Identidad · Gaia</strong>
     <div class="pdf-viewer-actions">
-      <a id="pdfOpenNewTab" href="https://raw.githubusercontent.com/genesal939/TheGenStudio/main/GAIA/manual.pdf" target="_blank" rel="noopener noreferrer">Abrir en otra pestaña</a>
       <button type="button" id="pdfViewerClose" aria-label="Cerrar visor">✕ Cerrar</button>
     </div>
   </div>
@@ -1562,12 +1561,13 @@ const modalPdfLink = document.getElementById('modalPdfLink');
 const pdfViewer = document.getElementById('pdfViewer');
 const pdfViewerFrame = document.getElementById('pdfViewerFrame');
 const pdfViewerClose = document.getElementById('pdfViewerClose');
-const pdfOpenNewTab = document.getElementById('pdfOpenNewTab');
 
 function openPdfViewer(url) {
   if (!url) return;
-  pdfViewerFrame.src = url + '#toolbar=1&navpanes=0&view=FitH';
-  pdfOpenNewTab.href = url;
+  // Google Docs Viewer renders the public PDF inside the page instead of navigating
+  // directly to the raw GitHub file, which some browsers treat as a download.
+  const viewerUrl = 'https://docs.google.com/gview?embedded=1&url=' + encodeURIComponent(url);
+  pdfViewerFrame.src = viewerUrl;
   pdfViewer.classList.add('active');
   pdfViewer.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
